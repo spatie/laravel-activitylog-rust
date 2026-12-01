@@ -33,6 +33,12 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 [lints.rust]
 unsafe_code = "forbid"
 
+[lints.clippy]
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+doc_markdown = "warn"
+missing_errors_doc = "warn"
+
 [profile.release]
 lto = "thin"
 strip = true
