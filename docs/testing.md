@@ -8,6 +8,12 @@ integration tests, executable Rust documentation, strict rustdoc, local link val
 and `cargo audit --deny warnings`. Install `cargo-audit` with
 `cargo install cargo-audit --locked` first. Auditing requires RustSec database access.
 
+Run `python3 scripts/check-features.py` to inspect a driver-neutral dependency graph and
+compile isolated PostgreSQL-only and MySQL-only consumers. It rejects transitive SQLite and UI features without unifying
+the package's dev-dependencies. MySQL/PostgreSQL runtime behavior is not tested here.
+The normal suite continues to execute on test-only SQLite.
+Laravel 0.1.0 requires at least one database driver to compile database support.
+
 Integration tests boot real applications with temporary SQLite files, run the actual
 migrator and verify saved activities through the native ORM. There are no fake database,
 event dispatcher, container or worker implementations. New application tests use
