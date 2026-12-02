@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - Unreleased
+
+- Read integer `subject_id` and `causer_id` columns, as created by the PHP package's `nullableMorphs`, through the new `ModelKey` type. Text keys keep working.
+- Store empty `properties` and `attribute_changes` as `[]`, matching PHP's `json_encode` of an empty collection.
+
 ## 0.1.1
 
 - Stop enabling SQLite for consuming applications. Select a database driver on the application's Laravel dependency when upgrading from 0.1.0, despite the patch version.

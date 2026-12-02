@@ -3,6 +3,14 @@ title: Upgrading
 weight: 7
 ---
 
+## Unreleased
+
+`Activity::subject_id` and `Activity::causer_id` are now `Option<ModelKey>` instead of
+`Option<String>`, so rows written by the PHP package, whose `nullableMorphs` key columns are
+integers, can be read. `ModelKey` dereferences to `str`, so `as_deref()` keeps working; call
+`String::from(key)` where an owned string is needed. Empty `properties` and
+`attribute_changes` are now stored as `[]`, as PHP stores them, instead of `{}`.
+
 ## From 0.1.0 to 0.1.1
 
 Select `database-sqlite`, `database-mysql` or `database-postgres` on your application's
