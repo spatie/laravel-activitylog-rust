@@ -44,4 +44,4 @@ No data migration is required between these releases.
   The current crate line is 0.1.1 on crates.io.
 
 Back up existing tables before importing data. Do not run the create-table migration over
-an existing table. Custom schemas and model destinations remain application-owned.
+an existing table; set `Config::run_migrations` to `false` instead. Custom schemas and model destinations remain application-owned.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - Unreleased
+
+- Add `Config::run_migrations` (default `true`). Set it to `false` to skip the bundled create-table migration when `activity_log` already exists, for example when it was created by the PHP package.
+
 ## 0.1.1
 
 - Stop enabling SQLite for consuming applications. Select a database driver on the application's Laravel dependency when upgrading from 0.1.0, despite the patch version.

@@ -37,6 +37,10 @@ let app = Application::configure()
 assert_eq!(app.config().section::<Config>().clean_after_days, 365);
 ```
 
+The provider registers a migration that creates the `activity_log` table. When the table
+already exists, for example because the PHP package created it, set `run_migrations: false`
+in the `Config` above so `migrate` doesn't try to create it again.
+
 The Cargo package is `spatie-laravel-activitylog`; Rust imports remain `spatie_activitylog`.
 The provider uses `spatie-laravel-package-tools` 0.1.0 from crates.io.
 CI uses `SPATIE_GITHUB_TOKEN` for Git authentication when set. Public dependencies do not require it.

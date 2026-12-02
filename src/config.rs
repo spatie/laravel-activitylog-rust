@@ -26,6 +26,9 @@ pub struct Config {
     pub database_connection: Option<String>,
     /// Buffering settings for explicitly owned loggers.
     pub buffer: BufferConfig,
+    /// Register the bundled create-table migration. Disable it when the table already exists,
+    /// for example one created by the PHP package.
+    pub run_migrations: bool,
 }
 
 impl Default for Config {
@@ -38,6 +41,7 @@ impl Default for Config {
             table_name: "activity_log".into(),
             database_connection: None,
             buffer: BufferConfig::default(),
+            run_migrations: true,
         }
     }
 }

@@ -10,6 +10,7 @@ use laravel::{
 use spatie_package_tools::Package;
 
 /// Install configuration, migrations, a transient logger and the cleanup command.
+/// Set `Config::run_migrations` to `false` to skip the bundled migration.
 pub fn service_provider() -> impl ServiceProvider {
     service_provider_with_model::<Activity>()
 }
@@ -29,7 +30,11 @@ pub fn service_provider_with_model<M: ActivityRecord>() -> impl ServiceProvider 
                 ..Config::default()
             });
         })
-        .migrations(migrations())
+        .register(|app| {
+            if app.config().section::<Config>().run_migrations {
+                app.migrations().add(migrations());
+            }
+        })
         .command::<CleanActivityLog<M>>()
         .register(|app| {
             let config = app.config().section::<Config>().clone();
