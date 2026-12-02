@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - Unreleased
+
+- Allow Laravel Rust 0.1.4 and later compatible patches instead of pinning `=0.1.0`, so applications can use this package with other packages that already moved to 0.1.4, such as `spatie-laravel-package-tools` 0.1.3.
+
 ## 0.1.1
 
 - Stop enabling SQLite for consuming applications. Select a database driver on the application's Laravel dependency when upgrading from 0.1.0, despite the patch version.

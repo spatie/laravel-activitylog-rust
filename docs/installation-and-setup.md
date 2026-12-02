@@ -8,7 +8,7 @@ Install version 0.1.1 from crates.io:
 ```toml
 [dependencies]
 spatie-laravel-activitylog = "0.1.1"
-laravel = { package = "laravel-rust", version = "=0.1.0", default-features = false, features = ["database-sqlite"] }
+laravel = { package = "laravel-rust", version = "0.1.4", default-features = false, features = ["database-sqlite"] }
 ```
 
 Use Rust 1.99 or newer. The package enables Laravel's backend-neutral `database` feature,
@@ -38,7 +38,7 @@ assert_eq!(app.config().section::<Config>().clean_after_days, 365);
 ```
 
 The Cargo package is `spatie-laravel-activitylog`; Rust imports remain `spatie_activitylog`.
-The provider uses `spatie-laravel-package-tools` 0.1.0 from crates.io.
+The provider uses `spatie-laravel-package-tools` 0.1.3 from crates.io.
 CI uses `SPATIE_GITHUB_TOKEN` for Git authentication when set. Public dependencies do not require it.
 
 `ACTIVITYLOG_ENABLED` defaults to true. `ACTIVITYLOG_BUFFER_ENABLED` defaults to false.

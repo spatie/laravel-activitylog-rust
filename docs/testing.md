@@ -12,7 +12,7 @@ Run `python3 scripts/check-features.py` to inspect a driver-neutral dependency g
 compile isolated PostgreSQL-only and MySQL-only consumers. It rejects transitive SQLite and UI features without unifying
 the package's dev-dependencies. MySQL/PostgreSQL runtime behavior is not tested here.
 The normal suite continues to execute on test-only SQLite.
-Laravel 0.1.0 requires at least one database driver to compile database support.
+Laravel 0.1.4 requires at least one database driver to compile database support.
 Rustdoc, docs.rs and archive verification explicitly select SQLite because these builds
 do not use dev-dependencies. This does not enable a driver for consuming applications.
 
