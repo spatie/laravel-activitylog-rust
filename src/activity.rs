@@ -113,6 +113,7 @@ impl db::Decode for ModelKey {
         String::decode(row, index).map(Self).or_else(|text_error| {
             i64::decode(row, index)
                 .map(|key| Self(key.to_string()))
+                .or_else(|_| u64::decode(row, index).map(|key| Self(key.to_string())))
                 .map_err(|_| text_error)
         })
     }

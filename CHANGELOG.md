@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.1.2 - Unreleased
+## 0.2.1 - 2026-12-03
 
 - Read integer `subject_id` and `causer_id` columns, as created by the PHP package's `nullableMorphs`, through the new `ModelKey` type. Text keys keep working.
 - Store empty `properties` and `attribute_changes` as `[]`, matching PHP's `json_encode` of an empty collection.
+- Decode the full unsigned integer key range on MySQL and document typed bindings for integer-keyed PostgreSQL tables.
 
 ## 0.1.1
 

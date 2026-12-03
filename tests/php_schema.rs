@@ -66,6 +66,41 @@ async fn integer_morph_keys_from_the_php_schema_round_trip() -> laravel::Result<
 }
 
 #[tokio::test]
+async fn existing_php_rows_preserve_large_integer_keys() -> laravel::Result<()> {
+    let (_dir, app) = common::app().await?;
+    app.scope(async || -> laravel::Result<()> {
+        use_php_activity_log_table().await?;
+        db::table("activity_log")
+            .insert(db::values! {
+                description: "Written by PHP",
+                subject_type: "article",
+                subject_id: 9_007_199_254_740_993_i64,
+                causer_type: "user",
+                causer_id: 4_294_967_297_i64,
+                properties: "[]",
+                attribute_changes: "[]",
+                created_at: "2026-12-01 12:00:00",
+                updated_at: "2026-12-01 12:00:00",
+            })
+            .await?;
+        let rows = ActivityLog::default()
+            .query(
+                &ActivityQuery::default()
+                    .for_subject(ModelRef::new("article", "9007199254740993"))
+                    .caused_by(ModelRef::new("user", "4294967297")),
+            )
+            .await?;
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].subject_id.as_deref(), Some("9007199254740993"));
+        assert_eq!(rows[0].causer_id.as_deref(), Some("4294967297"));
+        assert_eq!(rows[0].properties, json!([]));
+        assert_eq!(rows[0].attribute_changes, json!([]));
+        Ok(())
+    })
+    .await
+}
+
+#[tokio::test]
 async fn empty_properties_and_changes_are_stored_as_php_writes_them() -> laravel::Result<()> {
     let (_dir, app) = common::app().await?;
     app.scope(async || -> laravel::Result<()> {
