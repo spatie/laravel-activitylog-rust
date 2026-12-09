@@ -17,6 +17,23 @@ attributes available to placeholders such as `:subject.title` and `:causer.name`
 without fetching attributes. `caused_by_anonymous()` clears the causer.
 
 Attach JSON with `with_property(key, value)` or `with_properties(attributes)`.
+`with_properties()` replaces all previously set properties; `with_property()` adds or
+overwrites one key. When combining them, call `with_properties()` first so it does not
+discard properties added with `with_property()`.
+
+For manually logged attribute changes, use `with_changes(attributes)`. Pass an `Attributes`
+map with `"attributes"` for new values and `"old"` for previous values:
+
+```json
+{
+    "attributes": {"status": "published"},
+    "old": {"status": "draft"}
+}
+```
+
+The activity stores this map in `attribute_changes`. Each call to `with_changes()` replaces
+previously set changes. Automatic model-event logging fills this field for you.
+
 `in_log("security")` selects a log; `use_log(None)` leaves it unnamed. `event("reviewed")`
 sets an application event name. `created_at(timestamp)` overrides creation time.
 
