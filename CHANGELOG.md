@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6 - Unreleased
+
+- Require Package Tools >=0.1.10, <1.0 and use the crate's `Config` as provider identity so nested packages are not mistaken for duplicates.
+- `service_provider()` and `service_provider_with_model::<M>()` now return `Package<Config>` instead of `Package`. Both reuse the same marker, including custom activity models. Update explicit return type annotations; `.without_migrations()` remains available.
+
 ## 0.2.5 - 2026-12-09
 
 - Support Laravel Rust 0.3 and require its unified database API.
