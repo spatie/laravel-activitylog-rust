@@ -10,15 +10,15 @@ use spatie_package_tools::Package;
 
 /// Install configuration, migrations, a transient logger and the cleanup command.
 /// Call `.without_migrations()` when the application owns the schema.
-pub fn service_provider() -> Package {
+pub fn service_provider() -> Package<Config> {
     service_provider_with_model::<Activity>()
 }
 
 /// Install an application-defined native activity model.
 /// The application owns its schema and registers observers with `observe_with_model`.
 /// Call `.without_migrations()` to skip the bundled `activity_log` migration.
-pub fn service_provider_with_model<M: ActivityRecord>() -> Package {
-    Package::new("activitylog")
+pub fn service_provider_with_model<M: ActivityRecord>() -> Package<Config> {
+    Package::<Config>::new("activitylog")
         .config(|config, env| {
             config.set(Config {
                 enabled: env.get("ACTIVITYLOG_ENABLED").unwrap_or(true),
