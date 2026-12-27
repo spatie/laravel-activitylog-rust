@@ -2984,7 +2984,7 @@ dependencies = [
 
 [[package]]
 name = "spatie-laravel-activitylog"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "laravel-rust",
  "regex",
